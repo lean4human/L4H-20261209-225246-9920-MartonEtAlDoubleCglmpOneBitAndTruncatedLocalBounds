@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225246-9920-MartonEtAlDoubleCglmpOneBitAndTruncatedLocalBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $d\\ge 2$. In the Collins–Gisin–Linden–Massar–Popescu (CGLMP) game, Alice and Bob receive inputs $x,y\\in\\{0,1\\}$ and return outputs $a,b\\in\\{0,\\ldots,d-1\\}$. Write $w(x,y,a,b)$ for the winning predicate, defined by the four respective conditions\n$$\n\\begin{array}{c|cc}\n & y=0 & y=1\\\\ \\hline\nx=0 & a\\ge b & a\\le b\\\\\nx=1 & a<b & a\\ge b\n\\end{array}\n$$\nPlay two copies in parallel. The inputs are $X=(x,x')$ and $Y=(y,y')$ in $I=\\{0,1\\}^2$, and the outputs are $A=(a,a')$ and $B=(b,b')$ in $O_d=\\{0,\\ldots,d-1\\}^2$. Winning requires both $w(x,y,a,b)$ and $w(x',y',a',b')$. For subsets $S,T\\subseteq I$, let\n$$\nF_{S,T}(P)=\\sum_{X\\in S}\\sum_{Y\\in T}\\sum_{A\\in O_d}\\sum_{B\\in O_d}\n\\mathbf{1}_{\\{w(x,y,a,b)\\,\\wedge\\,w(x',y',a',b')\\}} P(A,B\\mid X,Y).\n$$\nThus the Bell expression sums the conditional winning probabilities over the retained input pairs. Let $L_{A\\to B}(F)$ and $L_{B\\to A}(F)$ be its maximum over shared-randomness strategies with one classical bit sent in the indicated direction, and let $L(F)$ be its maximum over local hidden-variable strategies without communication. The models are specified below.\n\nSet $S_0=\\{(0,0),(0,1),(1,1)\\}$ and $T_0=\\{(0,0),(1,1)\\}$. Prove that for every integer $d\\ge 2$ all three conjectured bounds hold:\n$$\n\\begin{aligned}\nL_{A\\to B}(F_{I,I})&=L_{B\\to A}(F_{I,I})=12,\\\\\nL(F_{S_0,S_0})&=7,\\\\\nL(F_{S_0,T_0})&=4.\n\\end{aligned}\n$$\nEach maximum includes its attainability. The first equality concerns the double CGLMP game and the latter two concern its symmetric and asymmetric input truncations.",
+          "title": "One-bit and truncated local bound conjectures for the double Collins–Gisin–Linden–Massar–Popescu (CGLMP) game",
+          "value": "Exact classical bounds for every output alphabet establish the benchmark for testing quantum violations with one bit of classical communication. The two local bounds also characterize the corresponding truncated Bell expressions."
+        },
+        "zh": {
+          "statement": "固定整数 $d\\ge 2$。在 Collins–Gisin–Linden–Massar–Popescu（CGLMP）博弈中，Alice 与 Bob 分别收到输入 $x,y\\in\\{0,1\\}$，并给出输出 $a,b\\in\\{0,\\ldots,d-1\\}$。记获胜条件为 $w(x,y,a,b)$，四种输入对应的条件为\n$$\n\\begin{array}{c|cc}\n & y=0 & y=1\\\\ \\hline\nx=0 & a\\ge b & a\\le b\\\\\nx=1 & a<b & a\\ge b\n\\end{array}\n$$\n并行进行两次博弈。输入分别为 $X=(x,x')$、$Y=(y,y')$，取自 $I=\\{0,1\\}^2$，输出分别为 $A=(a,a')$、$B=(b,b')$，取自 $O_d=\\{0,\\ldots,d-1\\}^2$。获胜要求 $w(x,y,a,b)$ 与 $w(x',y',a',b')$ 同时成立。对任意 $S,T\\subseteq I$，定义\n$$\nF_{S,T}(P)=\\sum_{X\\in S}\\sum_{Y\\in T}\\sum_{A\\in O_d}\\sum_{B\\in O_d}\n\\mathbf{1}_{\\{w(x,y,a,b)\\,\\wedge\\,w(x',y',a',b')\\}} P(A,B\\mid X,Y).\n$$\n该贝尔表达式对保留的所有输入对的条件获胜概率求和。记 $L_{A\\to B}(F)$、$L_{B\\to A}(F)$ 分别为允许共享随机性并沿所示方向发送一个经典比特时的最大值，$L(F)$ 为无通信的局域隐变量模型的最大值。模型的具体定义见下方假设。\n\n令 $S_0=\\{(0,0),(0,1),(1,1)\\}$，$T_0=\\{(0,0),(1,1)\\}$。证明对每个整数 $d\\ge 2$，以下三个猜想界均成立。\n$$\n\\begin{aligned}\nL_{A\\to B}(F_{I,I})&=L_{B\\to A}(F_{I,I})=12,\\\\\nL(F_{S_0,S_0})&=7,\\\\\nL(F_{S_0,T_0})&=4.\n\\end{aligned}\n$$\n每个最大值均要求可达到。第一个等式针对完整的双重 CGLMP 博弈，后两个分别针对其对称与非对称输入截断。",
+          "title": "Márton 等人的双重 Collins–Gisin–Linden–Massar–Popescu（CGLMP）博弈单比特界与截断局域界猜想",
+          "value": "对所有输出字母表确定精确的经典界，可以为检验单比特经典通信模型的量子违背提供基准。两个局域界还刻画了相应截断贝尔表达式的精确最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "István Márton",
+          "Erika Bene",
+          "Péter Diviánszky",
+          "Tamás Vértesi"
+        ],
+        "locator": "§IV.A, p. 7, Eq. (23), Table IV and the paragraph beginning “Let us now consider playing two or more instances”; §IV.B, p. 8, Eq. (24) and the paragraph beginning “Let us denote this three-input inequality”; §IV.C, p. 8, the paragraph beginning “We begin with the four-setting”. Local and one-bit models are Eqs. (2)–(3) in §II.A, p. 3. Table I, p. 2, marks the full double game as bidirectional.",
+        "path": "README.md",
+        "prior_credit": "The authors verified the double-game one-bit bound up to d = 10 and the two truncated local bounds up to d = 20 by computation in arXiv:2308.10771v1. TrureTuring’s fixed declaration D5.S3.Quantum.Information.DoubleCglmpOneBitBound.result at b253d330cf4d798996da941c53ba792e34f46e40 proves the three conjectured bounds for every d ≥ 2, including both communication directions for the full double game.",
+        "revision": "2351d99c0b893b2c68b9921ef8c92c8eecc3ec30",
+        "sha256": "973d818185a28b90789450887e59aeacc012d66e19e4e2f25798ff0a9fdf1a2c"
+      },
+      "state": "preparing",
+      "target_digest": "1e5bb759ef9b8a2418a439eaf82fbea1cadf3561cf7c7e36449316223587de1b"
+    }
+  }
 }
