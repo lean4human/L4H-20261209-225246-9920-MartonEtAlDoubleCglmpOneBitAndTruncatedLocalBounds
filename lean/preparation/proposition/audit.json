@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The 10 comparison is strict a < b. All other cells admit ties, and the score formula also admits empty subsets.",
+      "clause": "double-game-score",
+      "conclusion": "bell adds the conditional probabilities of winning both copies over the retained inputs, with no input averaging.",
+      "definitions": "Inp is Fin 2 × Fin 2. copyWins encodes the events at 00, 01, 10 and 11. wins requires the two coordinatewise events.",
+      "dependencies": "The Bell functional uses the finite setting and outcome alphabets and the conjunction of the copy predicates.",
+      "hypotheses": "Each party has ordered input and output pairs. S and T specify its retained input domain.",
+      "nonvacuity": "At d ≥ 2 the alphabets are nonempty and all the sums run over finite sets.",
+      "quantifiers": "For every d ≥ 2 the score ranges over the retained input pairs and both full paired output alphabets.",
+      "scope_and_credit": "The score uses the four events in Eq. (23) and the parallel game described in §IV.A. The Bell sum follows §II.A Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point measure is allowed, and normalization applies even at hidden values outside the support of the law.",
+      "clause": "local-model",
+      "conclusion": "The integral of the product of the two local responses gives the conditional joint probability.",
+      "definitions": "IsResponse requires measurable components, nonnegativity for all outputs and hidden values, and sum one at every t.",
+      "dependencies": "IsLocal uses IsResponse, the real probability law and the real Bochner integral.",
+      "hypotheses": "The probability law is on ℝ. Each local response uses its own party’s input and the shared hidden value.",
+      "nonvacuity": "For d ≥ 2, a point law on ℝ and constant point responses at (0,0) give a local behaviour.",
+      "quantifiers": "There exist one probability law and two response kernels, and the integral equation holds for all X, Y, A and B.",
+      "scope_and_credit": "This is the real-hidden-variable formalization of §II.A Eq. (2) recorded in the fixed dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both Boolean values have defined receiver responses. The strategy can send a constant bit.",
+      "clause": "alice-to-bob-model",
+      "conclusion": "The product of the two output probabilities is integrated against the shared law, with l(X,t) entering the response of Bob.",
+      "definitions": "Alice sends the Boolean value l(X,t). The receiving kernel for Bob takes Y, the message and t as arguments.",
+      "dependencies": "The predicate uses the shared real probability law, the sender’s measurable message and the IsResponse conditions.",
+      "hypotheses": "The Alice kernel is a distribution at each X and t. The Bob kernel is a distribution for each Y, t and received bit. The response components are measurable.",
+      "nonvacuity": "A point hidden law, constant point responses and a constant Boolean message give an admissible one-bit behaviour for every d ≥ 2.",
+      "quantifiers": "There exist a probability law, kernels and a Boolean message measurable in t for each X. The equality holds for every X, Y, A and B.",
+      "scope_and_credit": "Eq. (3) in §II.A specifies this order of inputs and message.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both Boolean values have defined receiver responses. The strategy can send a constant bit.",
+      "clause": "bob-to-alice-model",
+      "conclusion": "The product of the two output probabilities is integrated against the shared law, with l(Y,t) entering the response of Alice.",
+      "definitions": "Bob sends the Boolean value l(Y,t). The receiving kernel for Alice takes X, the message and t as arguments.",
+      "dependencies": "The predicate uses the shared real probability law, the sender’s measurable message and the IsResponse conditions.",
+      "hypotheses": "The Bob kernel is a distribution at each Y and t. The Alice kernel is a distribution for each X, t and received bit. The response components are measurable.",
+      "nonvacuity": "A point hidden law, constant point responses and a constant Boolean message give an admissible one-bit behaviour for every d ≥ 2.",
+      "quantifiers": "There exist a probability law, kernels and a Boolean message measurable in t for each Y. The equality holds for every X, Y, A and B.",
+      "scope_and_credit": "Table I specifies the option of either direction. This is the role-reversed form of §II.A Eq. (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes d = 2. The manuscript reports a finite check through d = 10.",
+      "clause": "full-one-bit-bounds",
+      "conclusion": "IsGreatest puts the claimed value in the set of scores and bounds every score in that set by it. Both values are 12.",
+      "definitions": "Both scores use Finset.univ for each player. The score sets use IsOneBitAB and IsOneBitBA respectively.",
+      "dependencies": "Both assertions use the full Bell sum and the model of the corresponding directional message integral.",
+      "hypotheses": "The strategy class has shared randomness and one bit with the sending direction fixed for each maximum.",
+      "nonvacuity": "A point hidden law, constant point responses and a constant Boolean message give an admissible one-bit behaviour for every d ≥ 2. A strategy scoring 12 in each direction is required by the conclusion.",
+      "quantifiers": "The two greatest values are asserted for every natural d with 2 ≤ d.",
+      "scope_and_credit": "The paper authors pose the conjecture after Table IV in §IV.A. Table I and the fixed dossier specify the two directions. The pinned TrureTuring result supplies the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes d = 2. The symmetric restriction uses the stated ordered sets for all d.",
+      "clause": "symmetric-local-bound",
+      "conclusion": "IsGreatest puts the claimed value in the set of scores and bounds every score in that set by it. This local value is 7.",
+      "definitions": "The retained domain is S₀ × S₀ with each side keeping precisely 00, 01 and 11. It has 9 input pairs.",
+      "dependencies": "IsLocal supplies the behaviours from Eq. (2), and bell uses the two-copy indicator obtained from Eq. (23).",
+      "hypotheses": "The same measurable and pointwise normalized local responses and real probability law are used, with no communication.",
+      "nonvacuity": "For d ≥ 2, a point law on ℝ and constant point responses at (0,0) give a local behaviour. IsGreatest further requires a behaviour scoring 7.",
+      "quantifiers": "For every natural d with 2 ≤ d, the symmetric score attains a greatest value over all local behaviours.",
+      "scope_and_credit": "The paper authors give the conjecture in §IV.B at Eq. (24) and the paragraph giving local value 7. The separate one-bit bound is 8. The paper reports verification through d = 20. The fixed TrureTuring theorem proves the local bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes d = 2. The asymmetric restriction uses the stated ordered sets for all d.",
+      "clause": "asymmetric-local-bound",
+      "conclusion": "IsGreatest puts the claimed value in the set of scores and bounds every score in that set by it. This local value is 4.",
+      "definitions": "The retained domain is S₀ × T₀ with Alice keeping 00, 01 and 11 and Bob keeping 00 and 11. It has 6 input pairs.",
+      "dependencies": "IsLocal supplies the behaviours from Eq. (2), and bell uses the two-copy indicator obtained from Eq. (23).",
+      "hypotheses": "The same measurable and pointwise normalized local responses and real probability law are used, with no communication.",
+      "nonvacuity": "For d ≥ 2, a point law on ℝ and constant point responses at (0,0) give a local behaviour. IsGreatest further requires a behaviour scoring 4.",
+      "quantifiers": "For every natural d with 2 ≤ d, the asymmetric score attains a greatest value over all local behaviours.",
+      "scope_and_credit": "The paper authors give the conjecture in §IV.C in the opening paragraph giving local value 4. The separate fixed Alice-to-Bob one-bit bound is 5. The paper reports verification through d = 20. The fixed TrureTuring theorem proves the local bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "334af46749d093c517f04a2702a28153ae9347febd29eb3dd304449b4bca62f0",
+  "repository": "lean4human/L4H-20261209-225246-9920-MartonEtAlDoubleCglmpOneBitAndTruncatedLocalBounds",
+  "reviewer_operation": "site-review-NPZ1bkBU1p9DmRHLOE4q-CYzH5S8Kp_83IkTfQ3_WWc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies the four single-copy comparisons, two-copy Bell score and all three classical models. Its three displayed equalities give four IsGreatest obligations under the same d ≥ 2 quantifier, with both message directions in the first equality. The paper locates that conjecture after Table IV on p. 7 and the local conjectures in IV.B and IV.C on p. 8. The ordered setting sets come from Eq. (24) and the opening of IV.C. The four Lean conjuncts require both an upper bound and attainment over their respective score sets.",
+  "source_digest": "973d818185a28b90789450887e59aeacc012d66e19e4e2f25798ff0a9fdf1a2c",
+  "target_id": "proposition"
+}

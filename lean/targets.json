@@ -24,6 +24,30 @@
           "value": "对所有输出字母表确定精确的经典界，可以为检验单比特经典通信模型的量子违背提供基准。两个局域界还刻画了相应截断贝尔表达式的精确最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes d = 2. The 10 cell uses a strict comparison and all other cells admit ties. The asymmetric input sets stay in Alice–Bob order.",
+        "correspondence": {
+          "conclusion": "The attained greatest values are 12 in each one-bit direction on I × I, 7 locally on S₀ × S₀, and 4 locally on S₀ × T₀.",
+          "correspondence": "The four IsGreatest conjuncts use the exact finite input sets and strategy predicates in the frozen README. The unweighted Bell sum computes the total of conditional win probabilities.",
+          "definitions": "The four winning conditions are the events in Eq. (23), and the two-copy indicator requires both wins. The Bell sum and the classical models follow Eqs. (1)–(3).",
+          "hypotheses": "The integer d is at least 2. Responses are pointwise normalized nonnegative distributions measurable in the real hidden variable. The bit is a measurable function of the sender input and hidden value.",
+          "reviewer": "site-review-NPZ1bkBU1p9DmRHLOE4q-CYzH5S8Kp_83IkTfQ3_WWc",
+          "scope": "The conjunction groups the original conjecture in §IV.A with the two independent local-bound conjectures in §IV.B and IV.C. The paper treats other classical bounds and quantum thresholds separately.",
+          "source_statement": "The frozen README gives the paired game, the classical strategy models and the three conjectured bounds from IV.A–C of arXiv:2308.10771v1."
+        },
+        "dependencies": "The target uses Mathlib measure and integral definitions. The separately pinned theorem has the same declaration bodies and the same four-conjunct proposition after renaming.",
+        "domains": "Inp is Fin 2 × Fin 2 and each output lies in Fin d × Fin d. The scores are real and the hidden value has an arbitrary probability law on ℝ.",
+        "evidence": {
+          "audit_sha256": "e04091cb6e07145c30151f272944ce45d831a4ba08642a46f51d3b894f099946",
+          "owner_pull_request": 1,
+          "proposal_sha256": "334af46749d093c517f04a2702a28153ae9347febd29eb3dd304449b4bca62f0"
+        },
+        "nonvacuity": "For d ≥ 2, paired outputs exist. Constant point responses, a point hidden law and a constant message where applicable give legal behaviours. IsGreatest also requires attainment of each bound.",
+        "preparer": "site-publication-2351d99c0b893b2c68b9921ef8c92c8eecc3ec30",
+        "reviewer": "site-review-NPZ1bkBU1p9DmRHLOE4q-CYzH5S8Kp_83IkTfQ3_WWc",
+        "source_sha256": "973d818185a28b90789450887e59aeacc012d66e19e4e2f25798ff0a9fdf1a2c",
+        "target_digest": "1e5bb759ef9b8a2418a439eaf82fbea1cadf3561cf7c7e36449316223587de1b"
+      },
       "source": {
         "authors": [
           "István Márton",
@@ -37,7 +61,7 @@
         "revision": "2351d99c0b893b2c68b9921ef8c92c8eecc3ec30",
         "sha256": "973d818185a28b90789450887e59aeacc012d66e19e4e2f25798ff0a9fdf1a2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e5bb759ef9b8a2418a439eaf82fbea1cadf3561cf7c7e36449316223587de1b"
     }
   }
